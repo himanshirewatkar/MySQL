@@ -1,0 +1,214 @@
+mysql> use joins;
+Database changed
+mysql> show tables;
++-----------------+
+| Tables_in_joins |
++-----------------+
+| dept            |
++-----------------+
+1 row in set (0.02 sec)
+
+mysql> desc join
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'join' at line 1
+mysql> desc dept
+    -> ;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| dept_id   | int         | NO   | PRI | NULL    |       |
+| dept_name | varchar(20) | NO   |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select * from dept;
+Empty set (0.00 sec)
+
+mysql> insert into dept values(1,'HR');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into dept values(2,'IT');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into dept values(3,'Finance');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into dept values(4,'Marketing');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from dept;
++---------+-----------+
+| dept_id | dept_name |
++---------+-----------+
+|       1 | HR        |
+|       2 | IT        |
+|       3 | Finance   |
+|       4 | Marketing |
++---------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> create table employee(emp_id int not null primary key, emp_name varchar(30) not null,dept_id int not null);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> desc employee;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| emp_id   | int         | NO   | PRI | NULL    |       |
+| emp_name | varchar(30) | NO   |     | NULL    |       |
+| dept_id  | int         | NO   |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> insert int employee values(1,'Himanshi',1);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'int employee values(1,'Himanshi',1)' at line 1
+mysql> insert into employee values(1,'Himanshi',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee values(2,'Fatima',2);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into employee values(3,'Pooja',3);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee values(4,'Geetika',null);
+ERROR 1048 (23000): Column 'dept_id' cannot be null
+mysql> insert into employee values(4,'Geetika',4);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into employee values(5,'Shivi',5);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employee;
++--------+----------+---------+
+| emp_id | emp_name | dept_id |
++--------+----------+---------+
+|      1 | Himanshi |       1 |
+|      2 | Fatima   |       2 |
+|      3 | Pooja    |       3 |
+|      4 | Geetika  |       4 |
+|      5 | Shivi    |       5 |
++--------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from dept;
++---------+-----------+
+| dept_id | dept_name |
++---------+-----------+
+|       1 | HR        |
+|       2 | IT        |
+|       3 | Finance   |
+|       4 | Marketing |
++---------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select emp_name,dept_name from employee inner join dept on employee.dept_id= dept.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Himanshi | HR        |
+| Fatima   | IT        |
+| Pooja    | Finance   |
+| Geetika  | Marketing |
++----------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select emp_name,dept_name from employee left join dept on employee.dept_id= dept.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Himanshi | HR        |
+| Fatima   | IT        |
+| Pooja    | Finance   |
+| Geetika  | Marketing |
+| Shivi    | NULL      |
++----------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select * from employee;
++--------+----------+---------+
+| emp_id | emp_name | dept_id |
++--------+----------+---------+
+|      1 | Himanshi |       1 |
+|      2 | Fatima   |       2 |
+|      3 | Pooja    |       3 |
+|      4 | Geetika  |       4 |
+|      5 | Shivi    |       5 |
++--------+----------+---------+
+5 rows in set (0.00 sec)
+
+mysql> select * from dept;
++---------+-----------+
+| dept_id | dept_name |
++---------+-----------+
+|       1 | HR        |
+|       2 | IT        |
+|       3 | Finance   |
+|       4 | Marketing |
++---------+-----------+
+4 rows in set (0.00 sec)
+
+mysql> select emp_name,dept_name from employee right join dept on employee.dept_id= dept.dept_id;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Himanshi | HR        |
+| Fatima   | IT        |
+| Pooja    | Finance   |
+| Geetika  | Marketing |
++----------+-----------+
+4 rows in set (0.01 sec)
+
+mysql> select emp_name,dept_name from employee full join dept ;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Himanshi | Marketing |
+| Himanshi | Finance   |
+| Himanshi | IT        |
+| Himanshi | HR        |
+| Fatima   | Marketing |
+| Fatima   | Finance   |
+| Fatima   | IT        |
+| Fatima   | HR        |
+| Pooja    | Marketing |
+| Pooja    | Finance   |
+| Pooja    | IT        |
+| Pooja    | HR        |
+| Geetika  | Marketing |
+| Geetika  | Finance   |
+| Geetika  | IT        |
+| Geetika  | HR        |
+| Shivi    | Marketing |
+| Shivi    | Finance   |
+| Shivi    | IT        |
+| Shivi    | HR        |
++----------+-----------+
+20 rows in set, 1 warning (0.01 sec)
+
+mysql> select emp_name,dept_name from employee cross join dept ;
++----------+-----------+
+| emp_name | dept_name |
++----------+-----------+
+| Himanshi | Marketing |
+| Himanshi | Finance   |
+| Himanshi | IT        |
+| Himanshi | HR        |
+| Fatima   | Marketing |
+| Fatima   | Finance   |
+| Fatima   | IT        |
+| Fatima   | HR        |
+| Pooja    | Marketing |
+| Pooja    | Finance   |
+| Pooja    | IT        |
+| Pooja    | HR        |
+| Geetika  | Marketing |
+| Geetika  | Finance   |
+| Geetika  | IT        |
+| Geetika  | HR        |
+| Shivi    | Marketing |
+| Shivi    | Finance   |
+| Shivi    | IT        |
+| Shivi    | HR        |
++----------+-----------+
+20 rows in set (0.00 sec)
